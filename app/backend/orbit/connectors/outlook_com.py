@@ -101,20 +101,25 @@ class OutlookConnector:
         with _lock:
             _, ns = self._app()
             items_out: list[dict] = []
-            stamp = since.strftime("%m/%d/%Y %I:%M %p")
             for fname, folder in self._folders(ns):
-                field = "[SentOn]" if "sent" in fname.lower() else "[ReceivedTime]"
+                sent_folder = "sent" in fname.lower()
+                field = "[SentOn]" if sent_folder else "[ReceivedTime]"
+                # Newest first, stop at the cut-off. (Items.Restrict date strings depend on
+                # the Windows regional format, which breaks on day-first locales.)
                 try:
-                    items = folder.Items.Restrict(f"{field} >= '{stamp}'")
-                    items.Sort(field, False)
+                    items = folder.Items
+                    items.Sort(field, True)
                 except Exception as e:
                     raise ConnectorError(f"Cannot read {fname}: {e}") from e
-                for i in range(1, min(items.Count, 500) + 1):
+                for i in range(1, min(items.Count, 2000) + 1):
                     try:
                         it = items.Item(i)
                         cls = it.Class
                         if cls not in (OL_MAIL, OL_MEETING):
                             continue
+                        when = _as_local(it.SentOn if sent_folder else it.ReceivedTime)
+                        if when < since:
+                            break
                         d = {
                             "message_id": it.EntryID if not hasattr(it, "PropertyAccessor") else self._internet_id(it),
                             "subject": it.Subject or "",
@@ -123,7 +128,7 @@ class OutlookConnector:
                             "sender_email": _smtp(getattr(it, "Sender", None)) or (it.SenderEmailAddress or "").lower(),
                             "to": _recipients(it, 1),
                             "cc": _recipients(it, 2),
-                            "received_at": _as_local(it.SentOn if "sent" in fname.lower() else it.ReceivedTime),
+                            "received_at": when,
                             "attachments": [it.Attachments.Item(j).FileName for j in range(1, it.Attachments.Count + 1)],
                             "conversation_id": getattr(it, "ConversationID", "") or "",
                             "folder": fname,

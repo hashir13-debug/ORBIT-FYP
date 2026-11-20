@@ -174,6 +174,9 @@ export default function Settings() {
             <Field label="Office hours"><div className="row"><input className="in" type="time" value={draft.work_start} onChange={e => set("work_start", e.target.value)} /><span>to</span><input className="in" type="time" value={draft.work_end} onChange={e => set("work_end", e.target.value)} /></div></Field>
             <Field label="Working days" className="full"><div className="row wrap">{DAYS.map((d, i) => <label key={d} className="check"><input type="checkbox" checked={draft.work_days.includes(i)} onChange={e => set("work_days", e.target.checked ? [...draft.work_days, i].sort() : draft.work_days.filter(x => x !== i))} />{d}</label>)}</div></Field>
           </div>
+          {!info?.demo && admin && <div className="section"><h3>Sample data</h3>
+            <p className="muted" style={{ marginTop: 0 }}>For a first look or a presentation: fill an empty ORBIT with 21 sample office e-mails.</p>
+            <button type="button" className="btn" disabled={busy} onClick={() => run(() => api("/demo/load", { method: "POST" }), r => `${r.emails} sample e-mails loaded`)}>Load sample e-mails</button></div>}
           {info?.demo && admin && <div className="section"><h3>Demo</h3><button type="button" className="btn danger" onClick={() => setResetDemo(true)}><RefreshCw size={16} />Reset demo data</button></div>}
         </Card>}
 

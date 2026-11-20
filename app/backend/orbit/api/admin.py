@@ -264,6 +264,18 @@ def excel_write(user: User = Depends(require("manager"))):
 
 
 # ------------------------------------------------------------------ demo
+@router.post("/demo/load")
+def demo_load(user: User = Depends(require("admin")), db: Session = Depends(get_db)):
+    """Desktop build: fill an empty install with the sample mailbox for evaluation."""
+    from ..models import Email
+    from ..seed import load_demo
+
+    if db.query(Email).count():
+        raise HTTPException(409, "Sample data can only be loaded into an empty ORBIT")
+    with engine.write_lock:
+        return load_demo(db)
+
+
 @router.post("/demo/reset")
 def demo_reset(user: User = Depends(require("admin")), db: Session = Depends(get_db)):
     if not config.DEMO_MODE:
