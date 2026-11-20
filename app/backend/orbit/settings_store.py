@@ -25,6 +25,7 @@ DEFAULTS: dict[str, Any] = {
     "poll_minutes": 2,
     "outlook_folders": ["Inbox", "Sent Items"],
     "outlook_profile": "",
+    "outlook_autostart": False,  # start Outlook if it is closed (off: only attach to an open Outlook)
     "lookback_days": 14,
     "imap": {"host": "", "port": 993, "ssl": True, "username": "", "password": "",
              "folders": ["INBOX"], "smtp_host": "", "smtp_port": 587, "smtp_starttls": True},

@@ -101,6 +101,7 @@ def fake_outlook(monkeypatch):
     win32 = types.ModuleType("win32com")
     client = types.ModuleType("win32com.client")
     client.Dispatch = lambda name: app if name == "Outlook.Application" else None
+    client.GetActiveObject = lambda name: app
     win32.client = client
     monkeypatch.setitem(sys.modules, "win32com", win32)
     monkeypatch.setitem(sys.modules, "win32com.client", client)
@@ -153,3 +154,30 @@ def test_without_pywin32_gives_clear_error(monkeypatch):
     monkeypatch.setitem(sys.modules, "win32com.client", None)
     with pytest.raises(ConnectorError, match="pywin32"):
         OutlookConnector({}).test()
+
+
+def test_closed_outlook_is_not_started(fake_outlook, monkeypatch):
+    from orbit.connectors import ConnectorError
+
+    started = []
+
+    def not_running(name):
+        raise OSError("Operation unavailable")
+
+    monkeypatch.setattr(sys.modules["win32com.client"], "GetActiveObject", not_running)
+    monkeypatch.setattr(sys.modules["win32com.client"], "Dispatch", lambda n: started.append(n))
+    with pytest.raises(ConnectorError, match="Outlook is not open"):
+        OutlookConnector({}).fetch(datetime(2026, 11, 1))
+    assert started == []  # never launches Outlook (its setup wizard would block)
+
+
+def test_hung_outlook_times_out(fake_outlook, monkeypatch):
+    import threading
+    from orbit.connectors import ConnectorError
+
+    gate = threading.Event()
+    monkeypatch.setattr(sys.modules["win32com.client"], "GetActiveObject", lambda n: gate.wait(5))
+    c = OutlookConnector({})
+    with pytest.raises(ConnectorError, match="did not respond"):
+        c._guard(c._test, timeout=0.5)
+    gate.set()

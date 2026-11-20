@@ -197,7 +197,8 @@ export default function Settings() {
               <Field label="Check for new mail every" hint="minutes"><input className="in" type="number" min="1" value={draft.poll_minutes} onChange={e => set("poll_minutes", Number(e.target.value))} /></Field>
               <Field label="On first sync, read the last" hint="days"><input className="in" type="number" min="1" value={draft.lookback_days} onChange={e => set("lookback_days", Number(e.target.value))} /></Field>
               {draft.mail_source === "outlook" && <><Field label="Folders" hint="Inbox, Sent Items, or sub-folders like Inbox/Projects" className="full"><TagInput value={draft.outlook_folders} onChange={v => set("outlook_folders", v)} /></Field>
-                <Field label="Outlook profile" hint="Leave empty for the default profile"><input className="in" value={draft.outlook_profile} onChange={e => set("outlook_profile", e.target.value)} /></Field></>}
+                <Field label="Outlook profile" hint="Leave empty for the default profile"><input className="in" value={draft.outlook_profile} onChange={e => set("outlook_profile", e.target.value)} /></Field>
+                <div className="full"><Toggle id="olauto" checked={draft.outlook_autostart} onChange={v => set("outlook_autostart", v)} label="Start Outlook if it is closed (off: wait until you open it)" /></div></>}
               {draft.mail_source === "imap" && <>
                 <Field label="IMAP server"><input className="in" value={draft.imap.host} onChange={e => setImap("host", e.target.value)} placeholder="mail.agency.gov.pk" /></Field>
                 <Field label="Port"><input className="in" type="number" value={draft.imap.port} onChange={e => setImap("port", Number(e.target.value))} /></Field>

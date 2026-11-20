@@ -33,22 +33,36 @@ status: dict = {
 }
 
 
+_sync_lock = threading.Lock()
+
+
 def sync_mailbox(manual: bool = False) -> dict:
-    with write_lock, SessionLocal() as db:
+    if not _sync_lock.acquire(blocking=False):
+        return {"ok": True, "new": 0, "errors": [], "note": "A mailbox check is already running"}
+    try:
+        return _sync_mailbox()
+    finally:
+        _sync_lock.release()
+
+
+def _sync_mailbox() -> dict:
+    with SessionLocal() as db:
         settings = get_settings(db)
         conn = get_connector(settings)
         status["mailbox"] = conn.name
         last = db.query(func.max(Email.received_at)).filter(Email.source == conn.name).scalar()
         since = (last - timedelta(days=2)) if last else now() - timedelta(days=int(settings.get("lookback_days", 14)))
-        new, errors = 0, []
-        try:
-            items = conn.fetch(since)
-        except ConnectorError as e:
+    new, errors = 0, []
+    try:
+        items = conn.fetch(since)  # may take a while: no DB lock held here
+    except ConnectorError as e:
+        with write_lock, SessionLocal() as db:
             status.update(last_sync=now(), last_sync_error=str(e), last_sync_new=0)
             services.add_alert(db, kind="system", severity="critical", title="Mailbox not reachable",
                                message=str(e), dedupe_key=f"mailerr:{now():%Y%m%d%H}")
             db.commit()
             return {"ok": False, "error": str(e), "new": 0}
+    with write_lock, SessionLocal() as db:
         for raw in items:
             if raw.get("_error"):
                 errors.append(raw["_error"])

@@ -69,8 +69,18 @@ class OutlookConnector:
         except ImportError as e:
             raise ConnectorError("Outlook connector needs Windows with pywin32 installed") from e
         pythoncom.CoInitialize()
+        # Attach only to an Outlook the user already has open. Starting Outlook from a
+        # background service can pop its setup wizard or a profile dialog and hang.
         try:
-            app = win32com.client.Dispatch("Outlook.Application")
+            app = win32com.client.GetActiveObject("Outlook.Application")
+        except Exception:
+            if not self.settings.get("outlook_autostart"):
+                raise ConnectorError("Outlook is not open. Open Outlook on this PC — ORBIT connects to it automatically.")
+            try:
+                app = win32com.client.Dispatch("Outlook.Application")
+            except Exception as e:
+                raise ConnectorError(f"Could not start Outlook: {e}") from e
+        try:
             ns = app.GetNamespace("MAPI")
             profile = self.settings.get("outlook_profile") or ""
             if profile:
@@ -97,8 +107,38 @@ class OutlookConnector:
                     log.warning("Outlook folder not found: %s", n)
         return out
 
+    def _guard(self, fn, *args, timeout: float = 90.0):
+        """Run a COM call in its own thread with a time limit, so a stuck Outlook
+        (modal dialog, first-run wizard, busy profile) never freezes ORBIT."""
+        if not _lock.acquire(timeout=5):
+            raise ConnectorError("Outlook is still busy with the previous request — will try again shortly.")
+        box: dict = {}
+
+        def work():
+            try:
+                box["ok"] = fn(*args)
+            except BaseException as e:  # noqa: BLE001 - handed back to the caller
+                box["err"] = e
+            finally:
+                _lock.release()
+
+        t = threading.Thread(target=work, daemon=True, name="orbit-outlook")
+        t.start()
+        t.join(timeout)
+        if t.is_alive():
+            raise ConnectorError("Outlook did not respond. Check for an open dialog box in Outlook.")
+        if "err" in box:
+            e = box["err"]
+            if isinstance(e, ConnectorError):
+                raise e
+            raise ConnectorError(f"Outlook error: {e}") from e
+        return box["ok"]
+
     def fetch(self, since: datetime) -> list[dict[str, Any]]:
-        with _lock:
+        return self._guard(self._fetch, since)
+
+    def _fetch(self, since: datetime) -> list[dict[str, Any]]:
+        if True:
             _, ns = self._app()
             items_out: list[dict] = []
             for fname, folder in self._folders(ns):
@@ -155,7 +195,10 @@ class OutlookConnector:
         return it.EntryID
 
     def send(self, to: list[str], cc: list[str], subject: str, body: str) -> str:
-        with _lock:
+        return self._guard(self._send, to, cc, subject, body, timeout=60)
+
+    def _send(self, to: list[str], cc: list[str], subject: str, body: str) -> str:
+        if True:
             app, _ = self._app()
             try:
                 mail = app.CreateItem(0)
@@ -169,7 +212,10 @@ class OutlookConnector:
             return "sent via Outlook"
 
     def test(self) -> str:
-        with _lock:
+        return self._guard(self._test, timeout=30)
+
+    def _test(self) -> str:
+        if True:
             _, ns = self._app()
             inbox = ns.GetDefaultFolder(OL_FOLDER_INBOX)
             return f"Connected to Outlook — Inbox has {inbox.Items.Count} items"
