@@ -1,1 +1,18 @@
+# dependencies & builds
+node_modules/
+app/frontend/dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+build/
+*.spec
+# local data (databases, secrets, excel logs)
+app/backend/data/
+*.db
+*.db-wal
+*.db-shm
+.secret
+# tooling
 .claude/
+.vscode/
+dist-desktop/
