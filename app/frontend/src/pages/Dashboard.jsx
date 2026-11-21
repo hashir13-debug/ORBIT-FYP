@@ -3,7 +3,7 @@ import {
   AlarmClock, AlertOctagon, Bell, CalendarClock, CheckCircle2, ClipboardList, Download, FileWarning, MailQuestion,
   RefreshCw, Users,
 } from "lucide-react";
-import { MOM_STATE, SEVERITY, api, fmtDT, fmtDate, fmtTime, parse, relative, sameDay, useAction, useAuth, useData } from "../lib";
+import { MOM_STATE, SEVERITY, api, downloadFile, fmtDT, fmtDate, fmtTime, parse, relative, sameDay, useAction, useAuth, useData } from "../lib";
 import { Badge, Card, Empty, Loading, StateBadge } from "../ui";
 
 export function Kpi({ icon: Icon, label, value, sub, tone, onClick }) {
@@ -22,14 +22,7 @@ function greeting(d) {
 }
 
 export async function downloadExcel(toast) {
-  const res = await api("/export/excel", { raw: true });
-  if (!res.ok) throw new Error("Could not build the Excel file");
-  const blob = await res.blob();
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = (res.headers.get("Content-Disposition") || "").match(/filename="(.+)"/)?.[1] || "ORBIT_Log.xlsx";
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  await downloadFile("/export/excel", "ORBIT_Log.xlsx");
   toast && toast("Excel log downloaded");
 }
 

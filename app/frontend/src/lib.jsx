@@ -8,12 +8,17 @@ export class ApiError extends Error {
 let onUnauthorized = () => {};
 export function setUnauthorizedHandler(fn) { onUnauthorized = fn; }
 
+// GitHub Pages demo: the real ORBIT server runs inside the browser (see webdemo.jsx).
+const doFetch = import.meta.env.VITE_WEB_DEMO
+  ? (url, opts) => import("./webdemo").then(m => m.demoFetch(url, opts))
+  : (url, opts) => fetch(url, opts);
+
 export async function api(path, { method = "GET", body, raw } = {}) {
   const opts = { method, credentials: "same-origin", headers: {} };
   if (method !== "GET") opts.headers["X-ORBIT"] = "1";
   if (body !== undefined) { opts.headers["Content-Type"] = "application/json"; opts.body = JSON.stringify(body); }
   let res;
-  try { res = await fetch(`/api${path}`, opts); }
+  try { res = await doFetch(`/api${path}`, opts); }
   catch { throw new ApiError(0, "Cannot reach the ORBIT server. Check that it is running."); }
   if (raw) return res;
   let data = null;
@@ -26,6 +31,18 @@ export async function api(path, { method = "GET", body, raw } = {}) {
     throw new ApiError(res.status, msg || `Error ${res.status}`);
   }
   return data;
+}
+
+/** Download a file from the API (Excel log, calendar invite). */
+export async function downloadFile(path, fallbackName) {
+  const res = await api(path, { raw: true });
+  if (!res.ok) throw new Error("Could not prepare the file");
+  const blob = await res.blob();
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = (res.headers.get("Content-Disposition") || "").match(/filename="(.+)"/)?.[1] || fallbackName;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 
 /* ------------------------------------------------------------ live updates

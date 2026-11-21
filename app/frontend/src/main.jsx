@@ -22,4 +22,9 @@ class Boundary extends React.Component {
   }
 }
 
-createRoot(document.getElementById("root")).render(<Boundary><App /></Boundary>);
+const root = createRoot(document.getElementById("root"));
+if (import.meta.env.VITE_WEB_DEMO) {
+  import("./webdemo").then(({ DemoBoot }) => root.render(<Boundary><DemoBoot><App /></DemoBoot></Boundary>));
+} else {
+  root.render(<Boundary><App /></Boundary>);
+}

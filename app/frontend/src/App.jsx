@@ -1,10 +1,13 @@
 import { lazy, Suspense } from "react";
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { BrowserRouter, HashRouter, Navigate, Route, Routes } from "react-router-dom";
 import { AuthProvider, ToastProvider, useAuth } from "./lib";
 import { Loading } from "./ui";
 import Shell from "./Shell";
 import { ChangePassword, Login } from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
+
+// GitHub Pages has no server to send deep links to index.html, so the demo uses #/ URLs.
+const Router = import.meta.env.VITE_WEB_DEMO ? HashRouter : BrowserRouter;
 
 const Inbox = lazy(() => import("./pages/Inbox"));
 const Meetings = lazy(() => import("./pages/Meetings"));
@@ -44,10 +47,10 @@ function Gate() {
 
 export default function App() {
   return (
-    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+    <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       <ToastProvider>
         <AuthProvider><Gate /></AuthProvider>
       </ToastProvider>
-    </BrowserRouter>
+    </Router>
   );
 }

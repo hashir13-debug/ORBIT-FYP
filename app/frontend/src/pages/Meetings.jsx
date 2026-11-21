@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { CheckCircle2, Download, Pencil, Plus, Send, Trash2, Users, XCircle } from "lucide-react";
-import { MEETING_STATE, MOM_STATE, OUT_STATE, api, fmtDT, fmtDate, fmtTime, fromInput, parse, relative, toInput, useAction, useAuth, useData } from "../lib";
+import { MEETING_STATE, MOM_STATE, OUT_STATE, api, downloadFile, fmtDT, fmtDate, fmtTime, fromInput, parse, relative, toInput, useAction, useAuth, useData } from "../lib";
 import { Badge, Confirm, Drawer, Empty, Field, Loading, Modal, StateBadge, Toggle } from "../ui";
 
 const FILTERS = [
@@ -76,7 +76,7 @@ function MeetingDrawer({ id, onClose }) {
           <button className="btn primary" disabled={busy} onClick={() => setConfirm("followup")}><Send size={16} />Ask for MoM now</button>
           <button className="btn ok" disabled={busy} onClick={() => patch({ mom_status: "received" }, "MoM marked as received")}><CheckCircle2 size={16} />MoM received</button></>}
         {mgr && <button className="btn" onClick={() => setEditing(true)}><Pencil size={16} />Edit</button>}
-        <a className="btn ghost" href={`/api/meetings/${m.id}/ics`}><Download size={16} />Add to calendar</a>
+        <button className="btn ghost" onClick={() => run(() => downloadFile(`/meetings/${m.id}/ics`, "meeting.ics"))}><Download size={16} />Add to calendar</button>
         {mgr && m.status !== "cancelled" && <button className="btn ghost danger" onClick={() => setConfirm("cancel")}><XCircle size={16} />Cancel meeting</button>}
         {can("admin") && <button className="btn ghost danger" onClick={() => setConfirm("delete")}><Trash2 size={16} />Delete</button>}
       </>}>
