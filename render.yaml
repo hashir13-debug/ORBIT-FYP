@@ -1,0 +1,15 @@
+# One-click Render Blueprint for the ORBIT live demo (free plan).
+services:
+  - type: web
+    name: orbit-fyp-demo
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: ORBIT_DEMO
+        value: "1"
+      - key: ORBIT_SECRET
+        generateValue: true

@@ -1,0 +1,8 @@
+**/node_modules
+app/frontend/dist
+**/__pycache__
+app/backend/data
+app/backend/tests
+dist-desktop
+docs
+.git

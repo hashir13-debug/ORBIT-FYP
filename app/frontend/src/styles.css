@@ -84,7 +84,7 @@ h3 { font-size: 14px; }
 .clip { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* ------------------------------------------------ shell */
-.shell { display: grid; grid-template-columns: 236px 1fr; height: 100%; }
+.shell { display: grid; grid-template-columns: 236px minmax(0, 1fr); min-height: 100%; align-items: start; }
 .side { background: var(--side); color: var(--side-text); display: flex; flex-direction: column; padding: 16px 12px; gap: 4px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
 .brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px 18px; color: #fff; }
 .brand-mark { width: 34px; height: 34px; border-radius: 9px; background: radial-gradient(circle at 30% 30%, #6d9bff, #2453d6 60%, #0b1f5c); display: grid; place-items: center; position: relative; flex: none; }

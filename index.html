@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORBIT — Outlook Integrated Smart AI Project Management Dashboard</title>
+<meta name="description" content="Final Year Project (SSUET) for SUPARCO: reads Outlook 2016 e-mail, extracts meetings, deadlines and departmental inputs with AI, logs to Excel and follows up automatically.">
+<link rel="icon" href="app/frontend/public/favicon.svg" type="image/svg+xml">
+<style>
+:root{--navy:#0b1730;--blue:#2453d6;--text:#0f1b2d;--muted:#5d6b82;--line:#e3e8f1;--bg:#f4f6fb;--green:#138a4b;--amber:#b26a00;--violet:#6b46c1}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--text);background:#fff;line-height:1.6}
+a{color:var(--blue)}img{max-width:100%;display:block}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+header{background:radial-gradient(1100px 500px at 10% 0%,#1d3f9e 0%,#0b1730 55%,#050b18 100%);color:#dfe7fb;padding:28px 0 70px}
+nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mark{width:36px;height:36px;border-radius:9px;background:radial-gradient(circle at 30% 30%,#6d9bff,#2453d6 60%,#0b1f5c)}
+nav b{color:#fff;letter-spacing:.08em;font-size:18px}nav .sp{flex:1}
+nav a{color:#c4cee3;text-decoration:none;font-weight:600;font-size:14px}nav a:hover{color:#fff}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.12;color:#fff;margin:54px 0 14px;max-width:820px}
+.lead{font-size:18px;color:#a9b8db;max-width:720px}
+.badge{display:inline-block;padding:5px 14px;border:1px solid rgba(140,170,255,.35);border-radius:99px;font-size:12.5px;font-weight:700;letter-spacing:.06em;color:#9fb6ff;text-transform:uppercase}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;font-weight:700;text-decoration:none;font-size:15px}
+.btn.p{background:#fff;color:var(--navy)}.btn.s{border:1px solid rgba(255,255,255,.35);color:#fff}.btn:hover{transform:translateY(-1px)}
+.hero-shot{margin-top:-46px;border-radius:14px;overflow:hidden;box-shadow:0 20px 60px rgba(11,23,48,.25);border:1px solid var(--line)}
+section{padding:64px 0}section.alt{background:var(--bg)}
+h2{font-size:30px;margin:0 0 8px;color:var(--navy)}.sub{color:var(--muted);margin:0 0 30px;max-width:760px}
+.grid{display:grid;gap:18px}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
+.card h3{margin:0 0 6px;font-size:17px;color:var(--navy)}.card p{margin:0;color:var(--muted);font-size:14.5px}
+.kpi{border-left:4px solid var(--blue)}.kpi .tick{color:var(--green);font-weight:800}
+.dl{display:flex;flex-direction:column;gap:10px}.dl a{font-weight:700}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+figure{margin:0}figure img{border-radius:10px;border:1px solid var(--line)}figcaption{font-size:13.5px;color:var(--muted);margin-top:8px}
+.demo{background:var(--navy);color:#dfe7fb;border-radius:14px;padding:26px;display:flex;gap:24px;flex-wrap:wrap;align-items:center}
+.demo code{background:rgba(255,255,255,.12);padding:2px 8px;border-radius:6px;color:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px}td,th{padding:10px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.06em}
+footer{padding:30px 0;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line)}
+@media(max-width:860px){.g3,.g2,.shots{grid-template-columns:1fr}h1{margin-top:36px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav><div class="mark"></div><b>ORBIT</b><span class="sp"></span>
+      <a href="#features">Features</a><a href="#screens">Screens</a><a href="#downloads">Downloads</a><a href="https://github.com/hashir13-debug/ORBIT-FYP">GitHub</a></nav>
+    <span class="badge" style="margin-top:46px">Final Year Project · SSUET · Industry problem from SUPARCO</span>
+    <h1>Outlook Integrated Smart AI Project Management Dashboard</h1>
+    <p class="lead">ORBIT reads the project manager's Outlook 2016 mailbox, understands meetings, deadlines and departmental input requests with AI, keeps everything in a live Excel log, and follows up automatically until each item is closed.</p>
+    <div class="btns">
+      <a class="btn p" href="https://orbit-fyp-demo.onrender.com" target="_blank" rel="noopener">▶ Open live demo</a>
+      <a class="btn s" href="https://github.com/hashir13-debug/ORBIT-FYP/releases/latest">⬇ Download ORBIT.exe</a>
+      <a class="btn s" href="docs/ORBIT_FYP_Report.pdf">📄 Read the report</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap"><div class="hero-shot"><img src="docs/screenshots/02-dashboard.png" alt="ORBIT dashboard"></div></div>
+
+<section id="features">
+  <div class="wrap">
+    <h2>The full circle, automatically</h2>
+    <p class="sub">From the moment an e-mail arrives until the awaited reply comes back, with nothing to remember by hand.</p>
+    <img src="docs/diagrams/dataflow.png" alt="Data flow from e-mail to closure" style="border:1px solid var(--line);border-radius:12px">
+    <div class="grid g3" style="margin-top:26px">
+      <div class="card"><h3>📬 Automatic e-mail detection</h3><p>Reads Outlook 2016 Inbox and Sent Items (also IMAP or a drop folder). Never processes a mail twice; skips auto-replies.</p></div>
+      <div class="card"><h3>🧠 Explainable AI</h3><p>Extracts subject, date, time, venue, participants, agenda, deadlines, action items and inputs, and highlights the evidence in the e-mail.</p></div>
+      <div class="card"><h3>🔒 Offline by default</h3><p>The AI runs on the PC, so no e-mail leaves the office. An optional cloud model handles unusual wording; uncertain mail waits for review.</p></div>
+      <div class="card"><h3>⏰ Reminders & chases</h3><p>Reminds before deadlines, chases after them, asks organisers for minutes, reminds late departments and copies a director when needed.</p></div>
+      <div class="card"><h3>🔁 Loop closing</h3><p>When a reply brings the MoM, a department's inputs or a report, the record closes by itself, matched by tag, thread or subject.</p></div>
+      <div class="card"><h3>📊 Excel log & reports</h3><p>A 7-sheet workbook rebuilt after every change, plus on-time rate, time to MoM and department responsiveness.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Project KPIs</h2>
+    <p class="sub">The three deliverables required by the SUPARCO brief, and how ORBIT meets them.</p>
+    <div class="grid g3">
+      <div class="card kpi"><h3><span class="tick">✔</span> Stand-alone software</h3><p>ORBIT.exe for Windows with a centralised dashboard for archiving. It runs in the tray and can start with Windows.</p></div>
+      <div class="card kpi"><h3><span class="tick">✔</span> Outlook 2016 + Excel</h3><p>Automatic e-mail detection through the Outlook object model, with data logged to Microsoft Excel.</p></div>
+      <div class="card kpi"><h3><span class="tick">✔</span> Custom settings</h3><p>Choose what to track, add your own keywords and departments, and set reminder times, chase rules, escalation and the sending mode.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <h2>Screens</h2>
+    <p class="sub">Captured from the running application with the sample mailbox.</p>
+    <div class="shots">
+      <figure><img loading="lazy" src="docs/screenshots/04-ai-extraction.png" alt=""><figcaption>What the AI understood, with highlighted evidence</figcaption></figure>
+      <figure><img loading="lazy" src="docs/screenshots/07-meeting-mom.png" alt=""><figcaption>Meeting details and minutes-of-meeting follow-up</figcaption></figure>
+      <figure><img loading="lazy" src="docs/screenshots/09-input-tracker.png" alt=""><figcaption>Which departments have replied</figcaption></figure>
+      <figure><img loading="lazy" src="docs/screenshots/08-deadlines.png" alt=""><figcaption>Deadlines and actions with countdowns</figcaption></figure>
+      <figure><img loading="lazy" src="docs/screenshots/10-calendar.png" alt=""><figcaption>Calendar of meetings, deadlines and input due dates</figcaption></figure>
+      <figure><img loading="lazy" src="docs/screenshots/15-settings-reminders.png" alt=""><figcaption>Reminder, follow-up and escalation settings</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Architecture & quality</h2>
+    <div class="grid g2" style="align-items:start">
+      <img src="docs/diagrams/architecture.png" alt="Architecture" style="border:1px solid var(--line);border-radius:12px">
+      <table>
+        <tr><th>Part</th><th>Technology</th></tr>
+        <tr><td>Engine</td><td>Python, FastAPI, SQLAlchemy (SQLite)</td></tr>
+        <tr><td>Outlook</td><td>Outlook COM via pywin32 (Exchange supported)</td></tr>
+        <tr><td>AI</td><td>Offline rules NLP + optional Anthropic Claude</td></tr>
+        <tr><td>Excel</td><td>openpyxl, rebuilt atomically</td></tr>
+        <tr><td>Dashboard</td><td>React 18, Vite</td></tr>
+        <tr><td>Desktop</td><td>PyInstaller ORBIT.exe with tray icon</td></tr>
+        <tr><td>Tests</td><td>78 automated tests + 35 browser checks, all passing</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="downloads">
+  <div class="wrap">
+    <div class="demo">
+      <div style="flex:1;min-width:260px"><h2 style="color:#fff">Try the live demo</h2>
+        <p style="margin:0">It uses sample e-mails, and nothing is really sent. Sign in as <code>manager</code>, <code>admin</code> or <code>viewer</code> with the password <code>Demo@2026</code>.<br>
+        <small style="color:#8fa0c4">Free hosting: the first visit after a quiet period can take about a minute to wake the server.</small></p></div>
+      <a class="btn p" href="https://orbit-fyp-demo.onrender.com" target="_blank" rel="noopener">▶ Open live demo</a>
+    </div>
+    <div class="grid g3" style="margin-top:22px">
+      <div class="card dl"><h3>Software</h3><a href="https://github.com/hashir13-debug/ORBIT-FYP/releases/latest">ORBIT.exe (Windows)</a><a href="https://github.com/hashir13-debug/ORBIT-FYP">Source code</a></div>
+      <div class="card dl"><h3>Documents</h3><a href="docs/ORBIT_FYP_Report.pdf">FYP report (PDF)</a><a href="docs/ORBIT_FYP_Report.docx">FYP report (Word)</a><a href="docs/ORBIT_FYP_Presentation.pptx">Defense slides (PowerPoint)</a></div>
+      <div class="card dl"><h3>Brief</h3><a href="docs/brief/fyp-brief-suparco-26.jpeg">SUPARCO project brief (No. 26)</a><a href="docs/diagrams/erd.png">Database design</a></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">ORBIT · Final Year Project, Sir Syed University of Engineering &amp; Technology · Hashir Junaid · All names and addresses in the demo are fictional.</div></footer>
+</body>
+</html>
