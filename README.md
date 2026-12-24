@@ -5,7 +5,7 @@ Final Year Project (Sir Syed University of Engineering & Technology). Industry p
 ORBIT reads a project manager's **Outlook 2016** mailbox and uses AI to detect meetings (subject, date, time, venue, participants, agenda), deadlines, action items, document requests and multi-department input requests. It archives them in a dashboard, logs everything to **Microsoft Excel**, and sends reminders and follow-ups (MoM, reports, pending inputs) automatically. Each item stays open until the awaited reply arrives, then closes itself.
 
 - **Project website:** https://hashir13-debug.github.io/ORBIT-FYP/
-- **Live demo:** https://hashir13-debug.github.io/ORBIT-FYP/demo/ (user `manager` / `admin` / `viewer`, password `Demo@2026`). The real ORBIT server runs inside the browser (Pyodide), so it works on GitHub Pages with no hosting.
+- **Live demo:** https://hashir13-debug.github.io/ORBIT-FYP/demo/ The dashboard UI with sample data, for computer and phone. No sign-in.
 - **Windows app:** [Releases](https://github.com/hashir13-debug/ORBIT-FYP/releases/latest) → `ORBIT.exe`
 - **Report:** [docs/ORBIT_FYP_Report.pdf](docs/ORBIT_FYP_Report.pdf) · **Slides:** [docs/ORBIT_FYP_Presentation.pptx](docs/ORBIT_FYP_Presentation.pptx)
 
@@ -18,7 +18,8 @@ ORBIT reads a project manager's **Outlook 2016** mailbox and uses AI to detect m
 | `app/frontend` | React dashboard (Vite) |
 | `app/launcher` | Windows desktop launcher and `build_exe.ps1` |
 | `docs` | Report, slides, diagrams, screenshots and the project brief |
-| `app/webdemo`, `demo` | Browser-only live demo for GitHub Pages (`python app/webdemo/build_pages_demo.py`) |
+| `demo` | Built dashboard UI for GitHub Pages |
+| `app/webdemo` | Earlier in-browser demo of the full server; its build script overwrites `demo` |
 | `Dockerfile`, `render.yaml` | Optional server deployment (Render) |
 
 ## Run from source

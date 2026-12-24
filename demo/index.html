@@ -2,14 +2,22 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
     <meta name="theme-color" content="#0b1730" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <title>ORBIT — Smart AI Project Management</title>
-    <script type="module" crossorigin src="./assets/index-BqrKbiQA.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CYBUBG3n.css">
+    <title>ORBIT — Smart AI Dashboard</title>
+    <script>
+      try { document.documentElement.dataset.theme = localStorage.getItem("orbit-theme") || "light"; } catch (e) {}
+    </script>
+    <style>
+      /* Shown at once, before the app's own files arrive. */
+      .boot { min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 12px; font: 600 15px "Segoe UI", system-ui, sans-serif; color: #5d6b82; background: #f4f6fb; }
+      [data-theme="dark"] .boot { background: #0a1120; color: #9eabc4; }
+    </style>
+    <script type="module" crossorigin src="./assets/index-DIr5vfEp.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BZD8m3wm.css">
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><div class="boot"><img src="./favicon.svg" alt="" width="48" height="48" />ORBIT</div></div>
   </body>
 </html>
