@@ -5,7 +5,7 @@ Final Year Project (Sir Syed University of Engineering & Technology). Industry p
 ORBIT reads a project manager's **Outlook 2016** mailbox and uses AI to detect meetings (subject, date, time, venue, participants, agenda), deadlines, action items, document requests and multi-department input requests. It archives them in a dashboard, logs everything to **Microsoft Excel**, and sends reminders and follow-ups (MoM, reports, pending inputs) automatically. Each item stays open until the awaited reply arrives, then closes itself.
 
 - **Project website:** https://hashir13-debug.github.io/ORBIT-FYP/
-- **Live demo:** https://hashir13-debug.github.io/ORBIT-FYP/demo/ The dashboard UI with sample data, for computer and phone. Press "Use demo account" to sign in.
+- **Live demo:** https://hashir13-debug.github.io/ORBIT-FYP/demo/ The dashboard UI with sample data, for computer and phone. Press Admin, Manager or Viewer, then Sign in.
 - **Windows app:** [Releases](https://github.com/hashir13-debug/ORBIT-FYP/releases/latest) → `ORBIT.exe`
 - **Report:** [docs/ORBIT_FYP_Report.pdf](docs/ORBIT_FYP_Report.pdf) · **Slides:** [docs/ORBIT_FYP_Presentation.pptx](docs/ORBIT_FYP_Presentation.pptx)
 
